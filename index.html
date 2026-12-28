@@ -41,7 +41,7 @@ input::selection{background:#9ed8dd}
 .wynik span:first-child{font-size:20px;color:var(--szary);flex:1}
 #wynik{font-size:38px;font-weight:700;font-variant-numeric:tabular-nums}
 .dol{flex:1;min-height:0;display:flex;border-top:1px solid var(--linia)}
-.lista{flex:1;min-width:0;overflow-y:auto;padding:10px 0 16px 16px}
+.lista{flex:1;min-width:0;overflow-y:auto;padding:10px 8px 16px 16px}
 .suma{font-size:20px;font-weight:700}
 .sztuk{color:var(--szary);font-size:15px;margin-bottom:6px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -51,7 +51,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 td:first-child,td:last-child{font-weight:700}
 tbody tr:active{background:#e3eee4}
 .pusto{color:var(--szary);font-size:16px;padding-top:4px}
-.akcje{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:12px}
+.akcje{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:12px}
 .akcje button{border-radius:50%;color:#fff;display:grid;place-items:center}
 #plus{width:68px;height:68px;background:var(--zielen)}#plus svg{width:40px;height:40px}
 #minus{width:52px;height:52px;background:var(--czerw)}#minus svg{width:30px;height:30px}
@@ -84,7 +84,6 @@ tbody tr:active{background:#e3eee4}
 <header>
   <h1>DrewnoMetr</h1>
   <button id="btnUdostepnij" aria-label="Udostępnij plik Excel"><svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.4.3-2 .8l-7.100-4.200a3 3 0 0 0 0-1.400L16 7.200A3 3 0 1 0 15 5c0 .2 0 .5.1.7L8 9.800a3 3 0 1 0 0 4.400l7.100 4.200A2.900 2.900 0 1 0 18 16.100z"/></svg></button>
-  <button id="btnExcel" aria-label="Eksportuj do Excela"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.100.9 2 2 2h12a2 2 0 0 0 2-2V8zm-1 1.500L18.500 9H13zM8.200 11h2.200l1.600 2.700 1.600-2.700h2.200l-2.700 4 2.700 4h-2.200L12 16.300 10.400 19H8.200l2.700-4z"/></svg></button>
   <button id="btnZapisz" aria-label="Zapisz listę"><svg viewBox="0 0 24 24"><path d="M17 3H5a2 2 0 0 0-2 2v14c0 1.100.9 2 2 2h14a2 2 0 0 0 2-2V7zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10z"/></svg></button>
 </header>
 <div class="pasek">
@@ -179,6 +178,10 @@ function powiedz(t, cofnij) {
   clearTimeout(zegar); zegar = setTimeout(() => k.hidden = true, cofnij ? 6000 : 3500);
 }
 
+// krótkie pyknięcie przy każdym przycisku
+function pyk() { try { most ? most.pyk() : navigator.vibrate && navigator.vibrate(18); } catch (e) {} }
+document.addEventListener('click', e => { if (e.target.closest('button:not(:disabled), tbody tr')) pyk(); }, true);
+
 /* ---------- pomiary ---------- */
 function dodaj() {
   const l = L(), dl = liczba($('dl').value), sr = liczba($('sr').value), nr = calk($('numer').value);
@@ -188,7 +191,7 @@ function dodaj() {
   if (l.poz.some(p => p.nr === nr)) { powiedz('Numer ' + nr + ' już jest na liście.'); return zaznacz('numer'); }
   l.poz.push({ nr, dl, sr }); l.nast = nr + 1;
   utrwal(); rysuj(); document.querySelector('.lista').scrollTop = 0; $('komunikat').hidden = true;
-  zaznacz('sr');
+  if (document.activeElement) document.activeElement.blur();   // chowa klawiaturę
 }
 function usun(p) {
   const l = L(), i = l.poz.indexOf(p), nast = l.nast;
@@ -327,14 +330,13 @@ $('numer').oninput = () => { const n = calk($('numer').value); if (!isNaN(n)) { 
 $('numer').onblur = () => { $('numer').value = L().nast; };
 for (const id of ['numer', 'dl', 'sr']) {
   $(id).onclick = () => { if ($(id).selectionStart === $(id).selectionEnd) $(id).select(); };
-  $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); id === 'numer' ? zaznacz('dl') : id === 'dl' ? zaznacz('sr') : dodaj(); } };
+  $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); id === 'numer' ? zaznacz('dl') : id === 'dl' ? zaznacz('sr') : (pyk(), dodaj()); } };
 }
-$('plus').onpointerdown = $('plus').onmousedown = e => e.preventDefault();   // klawiatura zostaje otwarta
+$('plus').onpointerdown = $('plus').onmousedown = e => e.preventDefault();   // przy błędzie klawiatura zostaje otwarta
 $('plus').onclick = dodaj;
 $('minus').onclick = () => usun(L().poz[L().poz.length - 1]);
 $('btnListy').onclick = oknoList;
 $('btnZapisz').onclick = oknoNazwy;
-$('btnExcel').onclick = () => eksport(false);
 $('btnUdostepnij').onclick = () => eksport(true);
 wczytaj(); rysuj();
 if (location.protocol.startsWith('http')) {
