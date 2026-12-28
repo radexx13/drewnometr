@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>DrewnoMetr</title>
+<meta name="theme-color" content="#0f4a1c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikona-192.png">
+<link rel="apple-touch-icon" href="ikona-maska.png">
+<style>
+:root{color-scheme:only light;--las:#0f4a1c;--zielen:#1d8a2b;--czerw:#c8201a;--tekst:#16201a;--szary:#59645c;--linia:#cfd6d0;--tlo:#fbfcfb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--tlo);color:var(--tekst);font:17px/1.3 Roboto,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible{outline:3px solid #7cc4f0;outline-offset:2px}
+header{background:var(--las);color:#fff;display:flex;align-items:center;height:54px;padding:0 4px 0 16px;flex:none}
+header h1{font-size:20px;font-weight:600;margin:0;flex:1}
+header button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%}
+header button:active{background:#ffffff30}
+svg{width:25px;height:25px;fill:currentColor;display:block}
+.pasek{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px 0;flex:none}
+#btnListy{color:var(--las);font-weight:600;min-height:44px;display:flex;align-items:center;gap:6px;min-width:0;flex:1;text-align:left}
+#nazwa{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.numer{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--szary);flex:none}
+input{border:0;border-bottom:2px solid #8b968e;border-radius:0;background:none;outline:0;user-select:text;-webkit-user-select:text}
+input:focus{border-color:var(--zielen)}
+input::selection{background:#9ed8dd}
+#numer{width:78px;height:44px;font-size:22px;font-weight:700;text-align:right;color:var(--tekst)}
+.wymiary{display:flex;align-items:flex-end;padding:6px 16px 0;gap:6px;flex:none}
+.pole{flex:1;min-width:0}
+.pole label{display:block;font-size:14px;color:var(--szary)}
+.pole div{display:flex;align-items:baseline;gap:6px}
+.pole input{width:100%;min-width:0;height:50px;font-size:36px;font-weight:700;text-align:right}
+.jedn{font-size:23px;color:var(--szary)}
+.razy{font-size:26px;color:var(--szary);padding:0 4px 9px}
+.wynik{display:flex;align-items:baseline;padding:10px 16px 8px;flex:none;gap:6px}
+.wynik span:first-child{font-size:20px;color:var(--szary);flex:1}
+#wynik{font-size:38px;font-weight:700;font-variant-numeric:tabular-nums}
+.dol{flex:1;min-height:0;display:flex;border-top:1px solid var(--linia)}
+.lista{flex:1;min-width:0;overflow-y:auto;padding:10px 0 16px 16px}
+.suma{font-size:20px;font-weight:700}
+.sztuk{color:var(--szary);font-size:15px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:13px;line-height:1.2;font-weight:500;color:var(--szary);text-align:right;vertical-align:bottom;padding:4px 0 4px 6px}
+td{text-align:right;padding:0 0 0 6px;height:42px;border-top:1px solid var(--linia)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:first-child,td:last-child{font-weight:700}
+tbody tr:active{background:#e3eee4}
+.pusto{color:var(--szary);font-size:16px;padding-top:4px}
+.akcje{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:12px}
+.akcje button{border-radius:50%;color:#fff;display:grid;place-items:center}
+#plus{width:68px;height:68px;background:var(--zielen)}#plus svg{width:40px;height:40px}
+#minus{width:52px;height:52px;background:var(--czerw)}#minus svg{width:30px;height:30px}
+.akcje button:active{filter:brightness(.8)}
+#minus:disabled{background:#c3c9c4}
+#zaslona{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.okno{background:#fff;border-radius:12px;width:100%;max-width:400px;max-height:100%;overflow:auto;padding:20px}
+.okno h2{font-size:20px;margin:0 0 12px}
+.okno p{margin:0 0 12px}
+.okno .wiersz{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.okno .wiersz label{flex:1}
+.okno .wiersz input{width:110px;height:46px;font-size:22px;font-weight:700;text-align:right}
+.okno input.szer{width:100%;height:48px;font-size:19px;margin-bottom:8px}
+.stopka{display:flex;justify-content:flex-end;gap:4px;margin-top:12px}
+.stopka button{min-height:48px;padding:0 14px;font-weight:600;color:var(--las);border-radius:8px}
+.stopka .gl{background:var(--zielen);color:#fff}
+.stopka .zle{color:var(--czerw);margin-right:auto;padding-left:0}
+.poz{display:flex;align-items:center;border-top:1px solid var(--linia)}
+.poz .wyb{flex:1;min-width:0;text-align:left;min-height:58px;padding:6px 0}
+.poz b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.poz small{color:var(--szary);font-size:14px}
+.poz.akt b{color:var(--zielen)}
+.poz .kosz{width:48px;height:48px;display:grid;place-items:center;color:var(--czerw)}
+.blad{color:var(--czerw);min-height:22px;font-size:15px}
+#komunikat{position:fixed;left:12px;right:12px;bottom:14px;background:#26302a;color:#fff;border-radius:8px;padding:0 16px;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9;font-size:16px}
+#komunikat button{color:#a4e6ac;font-weight:700;min-height:48px;padding:0 4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DrewnoMetr</h1>
+  <button id="btnUdostepnij" aria-label="Udostępnij plik Excel"><svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.4.3-2 .8l-7.100-4.200a3 3 0 0 0 0-1.400L16 7.200A3 3 0 1 0 15 5c0 .2 0 .5.1.7L8 9.800a3 3 0 1 0 0 4.400l7.100 4.200A2.900 2.900 0 1 0 18 16.100z"/></svg></button>
+  <button id="btnExcel" aria-label="Eksportuj do Excela"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.100.9 2 2 2h12a2 2 0 0 0 2-2V8zm-1 1.500L18.500 9H13zM8.200 11h2.200l1.600 2.700 1.600-2.700h2.200l-2.700 4 2.700 4h-2.200L12 16.300 10.400 19H8.200l2.700-4z"/></svg></button>
+  <button id="btnZapisz" aria-label="Zapisz listę"><svg viewBox="0 0 24 24"><path d="M17 3H5a2 2 0 0 0-2 2v14c0 1.100.9 2 2 2h14a2 2 0 0 0 2-2V7zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10z"/></svg></button>
+</header>
+<div class="pasek">
+  <button id="btnListy" aria-label="Wybierz listę"><span id="nazwa"></span><span aria-hidden="true">▾</span></button>
+  <div class="numer"><label for="numer" id="opisNumeru">Numer startowy</label><input id="numer" inputmode="numeric" maxlength="7" autocomplete="off" enterkeyhint="next"></div>
+</div>
+<div class="wymiary">
+  <div class="pole"><label for="dl">Długość</label><div><input id="dl" inputmode="decimal" maxlength="6" autocomplete="off" enterkeyhint="next"><span class="jedn">m</span></div></div>
+  <span class="razy">×</span>
+  <div class="pole"><label for="sr">Średnica bez kory</label><div><input id="sr" inputmode="decimal" maxlength="5" autocomplete="off" enterkeyhint="done"><span class="jedn">cm</span></div></div>
+</div>
+<div class="wynik"><span>Miąższość</span><output id="wynik">–</output><span class="jedn">m³</span></div>
+<div class="dol">
+  <div class="lista">
+    <div class="suma">Razem: <span id="suma"></span> m³</div>
+    <div class="sztuk" id="sztuk"></div>
+    <div class="pusto" id="pusto">Wpisz długość i średnicę, a potem naciśnij plus.</div>
+    <table id="tab"><thead><tr><th>Nr</th><th>Długość<br>m</th><th>Średnica<br>cm</th><th>Miąższość<br>m³</th></tr></thead><tbody id="wiersze"></tbody></table>
+  </div>
+  <div class="akcje">
+    <button id="plus" aria-label="Dodaj pomiar"><svg viewBox="0 0 24 24"><path d="M10.700 4h2.600v6.700H20v2.600h-6.700V20h-2.600v-6.700H4v-2.600h6.700z"/></svg></button>
+    <button id="minus" aria-label="Usuń ostatni pomiar"><svg viewBox="0 0 24 24"><path d="M4 10.700h16v2.600H4z"/></svg></button>
+  </div>
+</div>
+<div id="zaslona" hidden></div>
+<div id="komunikat" role="status" hidden><span></span><button hidden>Cofnij</button></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const most = window.Android || null;           // połączenie z częścią androidową
+const BEZ_NAZWY = 'Lista bez nazwy';
+
+/* ---------- obliczenia ---------- */
+// Wzór środkowego przekroju (Hubera): V = π/4 · d² · L, średnica bez kory
+const miazszosc = (dl, sr) => Math.round(Math.PI / 4 * (sr / 100) ** 2 * dl * 1000) / 1000;
+const suma = l => l.poz.reduce((s, p) => s + Math.round(miazszosc(p.dl, p.sr) * 1000), 0) / 1000;
+const liczba = t => { t = String(t).trim().replace(',', '.'); return /^(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : NaN; };
+const calk = t => /^\d+$/.test(String(t).trim()) ? parseInt(t, 10) : NaN;
+const f3 = x => x.toFixed(3).replace('.', ',');
+const pl = x => String(x).replace('.', ',');
+function sprawdz(dl, sr) {
+  if (!(dl > 0)) return ['dl', 'Podaj długość w metrach.'];
+  if (dl > 60) return ['dl', 'Długość ponad 60 m. Sprawdź, czy jest w metrach.'];
+  if (!(sr > 0)) return ['sr', 'Podaj średnicę w centymetrach.'];
+  if (sr > 300) return ['sr', 'Średnica ponad 300 cm. Sprawdź, czy jest w centymetrach.'];
+  return null;
+}
+
+/* ---------- dane ---------- */
+const nowa = () => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nazwa: '', data: new Date().toISOString(), nast: 1, poz: [] });
+let stan;
+function wczytaj() {
+  let t = null;
+  try { t = most ? most.wczytaj() : localStorage.getItem('drewnometr'); } catch (e) {}
+  try { stan = JSON.parse(t); } catch (e) {}
+  if (!stan || !Array.isArray(stan.listy) || !stan.listy.length) { const l = nowa(); stan = { listy: [l], akt: l.id }; }
+}
+function utrwal() {
+  const t = JSON.stringify(stan);
+  try { most ? most.zapisz(t) : localStorage.setItem('drewnometr', t); } catch (e) {}
+}
+const L = () => stan.listy.find(l => l.id === stan.akt) || stan.listy[0];
+
+/* ---------- widok ---------- */
+const odmiana = n => n + (n === 1 ? ' sztuka' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? ' sztuki' : ' sztuk');
+function rysuj() {
+  const l = L(), n = l.poz.length;
+  $('nazwa').textContent = l.nazwa || BEZ_NAZWY;
+  $('opisNumeru').textContent = n ? 'Następny numer' : 'Numer startowy';
+  $('numer').value = l.nast;
+  $('suma').textContent = f3(suma(l));
+  $('sztuk').textContent = n ? odmiana(n) : '';
+  $('pusto').hidden = n > 0; $('tab').hidden = !n; $('minus').disabled = !n;
+  const w = $('wiersze'); w.textContent = '';
+  for (let i = n - 1; i >= 0; i--) {
+    const p = l.poz[i], tr = document.createElement('tr');
+    for (const t of [p.nr, pl(p.dl), pl(p.sr), f3(miazszosc(p.dl, p.sr))]) { const td = document.createElement('td'); td.textContent = t; tr.append(td); }
+    tr.onclick = () => oknoPomiaru(p);
+    w.append(tr);
+  }
+}
+function przelicz() {
+  const d = liczba($('dl').value), s = liczba($('sr').value);
+  $('wynik').textContent = d > 0 && s > 0 ? f3(miazszosc(d, s)) : '–';
+}
+let zegar;
+function powiedz(t, cofnij) {
+  const k = $('komunikat'), b = k.querySelector('button');
+  k.querySelector('span').textContent = t; k.hidden = false; b.hidden = !cofnij;
+  b.onclick = () => { k.hidden = true; cofnij(); };
+  clearTimeout(zegar); zegar = setTimeout(() => k.hidden = true, cofnij ? 6000 : 3500);
+}
+
+/* ---------- pomiary ---------- */
+function dodaj() {
+  const l = L(), dl = liczba($('dl').value), sr = liczba($('sr').value), nr = calk($('numer').value);
+  if (isNaN(nr)) { powiedz('Podaj numer.'); return zaznacz('numer'); }
+  const b = sprawdz(dl, sr);
+  if (b) { powiedz(b[1]); return zaznacz(b[0]); }
+  if (l.poz.some(p => p.nr === nr)) { powiedz('Numer ' + nr + ' już jest na liście.'); return zaznacz('numer'); }
+  l.poz.push({ nr, dl, sr }); l.nast = nr + 1;
+  utrwal(); rysuj(); document.querySelector('.lista').scrollTop = 0; $('komunikat').hidden = true;
+  zaznacz('sr');
+}
+function usun(p) {
+  const l = L(), i = l.poz.indexOf(p), nast = l.nast;
+  if (i < 0) return;
+  l.poz.splice(i, 1);
+  if (i === l.poz.length) l.nast = p.nr;         // cofnięcie ostatniego zwalnia jego numer
+  utrwal(); rysuj();
+  powiedz('Usunięto numer ' + p.nr + '.', () => {
+    if (l.poz.some(q => q.nr === p.nr)) return powiedz('Numer ' + p.nr + ' jest już zajęty.');
+    l.poz.splice(i, 0, p); if (i === l.poz.length - 1) l.nast = nast; utrwal(); rysuj();
+  });
+}
+function zaznacz(id) { const e = $(id); e.focus(); e.select(); }
+
+/* ---------- okna ---------- */
+function el(tag, wl, ...dz) { const e = Object.assign(document.createElement(tag), wl); e.append(...dz); return e; }
+function okno(tytul, tresc, przyciski) {
+  const st = el('div', { className: 'stopka' }, ...przyciski.map(([t, f, k]) => el('button', { textContent: t, onclick: f, className: k || '' })));
+  const o = el('div', { className: 'okno' }, el('h2', { textContent: tytul }), ...tresc, st);
+  o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', tytul);
+  document.activeElement && document.activeElement.blur();
+  $('zaslona').replaceChildren(o); $('zaslona').hidden = false;
+}
+function zamknij() { $('zaslona').hidden = true; $('zaslona').replaceChildren(); }
+$('zaslona').onclick = e => { if (e.target === $('zaslona')) zamknij(); };
+// wywoływane przez przycisk „wstecz" telefonu
+window.wstecz = () => { if ($('zaslona').hidden) return false; zamknij(); return true; };
+
+function oknoPomiaru(p) {
+  const pole = (t, v, m) => { const i = el('input', { value: v, inputMode: m, maxLength: 7, ariaLabel: t }); return [i, el('div', { className: 'wiersz' }, el('label', { textContent: t }), i)]; };
+  const [nr, a] = pole('Numer', p.nr, 'numeric'), [dl, b] = pole('Długość, m', pl(p.dl), 'decimal'), [sr, c] = pole('Średnica bez kory, cm', pl(p.sr), 'decimal');
+  const blad = el('div', { className: 'blad' });
+  okno('Popraw pomiar', [a, b, c, blad], [
+    ['Usuń', () => { zamknij(); usun(p); }, 'zle'], ['Anuluj', zamknij],
+    ['Zapisz', () => {
+      const n = calk(nr.value), d = liczba(dl.value), s = liczba(sr.value), l = L();
+      const z = isNaN(n) ? 'Podaj numer.' : l.poz.some(q => q !== p && q.nr === n) ? 'Numer ' + n + ' już jest na liście.' : (sprawdz(d, s) || [])[1];
+      if (z) { blad.textContent = z; return; }
+      if (p === l.poz[l.poz.length - 1] && l.nast === p.nr + 1) l.nast = n + 1;
+      Object.assign(p, { nr: n, dl: d, sr: s }); utrwal(); rysuj(); zamknij();
+    }, 'gl']]);
+}
+function oknoNazwy() {
+  const l = L(), i = el('input', { className: 'szer', value: l.nazwa, maxLength: 60, placeholder: 'np. Oddział 124, sosna', ariaLabel: 'Nazwa listy' });
+  const ok = () => { const n = i.value.trim(); if (!n) return i.focus(); l.nazwa = n; utrwal(); rysuj(); zamknij(); powiedz('Zapisano listę „' + n + '”.'); };
+  i.onkeydown = e => { if (e.key === 'Enter') ok(); };
+  okno('Zapisz listę', [i], [['Anuluj', zamknij], ['Zapisz', ok, 'gl']]);
+  i.focus();
+}
+function oknoList() {
+  const poz = [...stan.listy].reverse().map(l => el('div', { className: 'poz' + (l === L() ? ' akt' : '') },
+    el('button', { className: 'wyb', onclick: () => { stan.akt = l.id; utrwal(); rysuj(); zamknij(); } },
+      el('b', { textContent: l.nazwa || BEZ_NAZWY }),
+      el('small', { textContent: new Date(l.data).toLocaleDateString('pl-PL') + ' · ' + odmiana(l.poz.length) + ' · ' + f3(suma(l)) + ' m³' })),
+    (() => { const b = el('button', { className: 'kosz', ariaLabel: 'Usuń listę', onclick: () => oknoUsunListe(l) }); b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 19c0 1.100.9 2 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.500l-1-1h-5l-1 1H5v2h14z"/></svg>'; return b; })()));
+  okno('Twoje listy', poz, [['Zamknij', zamknij], ['Nowa lista', nowaLista, 'gl']]);
+}
+function nowaLista() {
+  if (L().poz.length) { const l = nowa(); stan.listy.push(l); stan.akt = l.id; utrwal(); }
+  rysuj(); zamknij(); zaznacz('numer');
+}
+function oknoUsunListe(l) {
+  okno('Usunąć listę?', [el('p', { textContent: '„' + (l.nazwa || BEZ_NAZWY) + '”, ' + odmiana(l.poz.length) + '. Tego nie da się cofnąć.' })], [
+    ['Anuluj', oknoList],
+    ['Usuń listę', () => {
+      stan.listy = stan.listy.filter(x => x !== l);
+      if (!stan.listy.length) stan.listy.push(nowa());
+      if (!stan.listy.some(x => x.id === stan.akt)) stan.akt = stan.listy[stan.listy.length - 1].id;
+      utrwal(); rysuj(); oknoList();
+    }, 'zle']]);
+}
+
+/* ---------- Excel (.xlsx) ---------- */
+const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+const crc32 = b => { let c = 0xFFFFFFFF; for (const x of b) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zip(pliki) {
+  const enc = new TextEncoder(), lok = [], cen = []; let off = 0, cl = 0;
+  const bajty = a => { const o = []; for (const [v, n] of a) for (let i = 0; i < n; i++) o.push((v >>> (8 * i)) & 255); return new Uint8Array(o); };
+  for (const [naz, tr] of pliki) {
+    const n = enc.encode(naz), d = enc.encode(tr);
+    const wsp = [[20, 2], [0x800, 2], [0, 2], [0, 2], [0x5C21, 2], [crc32(d), 4], [d.length, 4], [d.length, 4], [n.length, 2], [0, 2]];
+    lok.push(bajty([[0x04034b50, 4], ...wsp]), n, d);
+    const c = bajty([[0x02014b50, 4], [20, 2], ...wsp, [0, 2], [0, 2], [0, 2], [0, 4], [off, 4]]);
+    cen.push(c, n); off += 30 + n.length + d.length; cl += c.length + n.length;
+  }
+  const k = bajty([[0x06054b50, 4], [0, 2], [0, 2], [pliki.length, 2], [pliki.length, 2], [cl, 4], [off, 4], [0, 2]]);
+  const w = [...lok, ...cen, k], out = new Uint8Array(off + cl + k.length); let p = 0;
+  for (const x of w) { out.set(x, p); p += x.length; }
+  return out;
+}
+const xml = t => String(t).replace(/[\u0000-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function zbudujXlsx(l) {
+  const G = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', NS = 'http://schemas.openxmlformats.org/', M = NS + 'spreadsheetml/2006/main', R = NS + 'officeDocument/2006/relationships';
+  const t = (a, v, s) => `<c r="${a}" s="${s}" t="inlineStr"><is><t>${xml(v)}</t></is></c>`;
+  const n = (a, v, s, f) => `<c r="${a}" s="${s}">${f ? '<f>' + f + '</f>' : ''}<v>${v}</v></c>`;
+  const P = 5, K = P + l.poz.length - 1;
+  let w = `<row r="1">${t('A1', l.nazwa || BEZ_NAZWY, 1)}</row><row r="2">${t('A2', 'Data: ' + new Date(l.data).toLocaleDateString('pl-PL'), 0)}</row>`;
+  w += `<row r="4" ht="32" customHeight="1">${t('A4', 'Nr', 2)}${t('B4', 'Długość [m]', 2)}${t('C4', 'Średnica środkowa bez kory [cm]', 2)}${t('D4', 'Miąższość [m³]', 2)}</row>`;
+  l.poz.forEach((p, i) => { const r = P + i; w += `<row r="${r}">${n('A' + r, p.nr, 3)}${n('B' + r, p.dl, 4)}${n('C' + r, p.sr, 3)}${n('D' + r, miazszosc(p.dl, p.sr), 5, `ROUND(PI()/4*(C${r}/100)^2*B${r},3)`)}</row>`; });
+  const r = K + 1;
+  w += `<row r="${r}">${t('A' + r, 'Razem', 6)}<c r="B${r}" s="6"/><c r="C${r}" s="6"/>${n('D' + r, suma(l), 7, `SUM(D${P}:D${K})`)}</row>`;
+  const br = '<border><left/><right/><top/><bottom/><diagonal/></border>', bk = '<border>' + ['left', 'right', 'top', 'bottom'].map(x => `<${x} style="thin"><color rgb="FFB5BDB7"/></${x}>`).join('') + '<diagonal/></border>';
+  const xf = (nf, f, fi, b, al) => `<xf numFmtId="${nf}" fontId="${f}" fillId="${fi}" borderId="${b}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"${al ? ' applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' : '/>'}`;
+  return zip([
+    ['[Content_Types].xml', G + `<Types xmlns="${NS}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+    ['_rels/.rels', G + `<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', G + `<workbook xmlns="${M}" xmlns:r="${R}"><sheets><sheet name="Pomiary" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', G + `<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', G + `<styleSheet xmlns="${M}"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.000"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F4A1C"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3EEE4"/></patternFill></fill></fills><borders count="2">${br}${bk}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8">${xf(0, 0, 0, 0)}${xf(0, 1, 0, 0)}${xf(0, 2, 2, 1, 1)}${xf(0, 0, 0, 1)}${xf(2, 0, 0, 1)}${xf(164, 0, 0, 1)}${xf(0, 3, 3, 1)}${xf(164, 3, 3, 1)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ['xl/worksheets/sheet1.xml', G + `<worksheet xmlns="${M}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="12" customWidth="1"/><col min="2" max="2" width="14" customWidth="1"/><col min="3" max="3" width="22" customWidth="1"/><col min="4" max="4" width="17" customWidth="1"/></cols><sheetData>${w}</sheetData></worksheet>`]
+  ]);
+}
+async function eksport(udostepnij) {
+  const l = L();
+  if (!l.poz.length) return powiedz('Lista jest pusta. Dodaj najpierw pomiar.');
+  const d = new Date(), z = x => String(x).padStart(2, '0');
+  const plik = ((l.nazwa || 'DrewnoMetr').replace(/[^\p{L}\p{N} ._-]+/gu, ' ').replace(/\s+/g, ' ').trim() || 'DrewnoMetr') + ` ${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.xlsx`;
+  const b = zbudujXlsx(l);
+  if (most) {
+    let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192));
+    most.eksport(plik, btoa(s), udostepnij);
+  } else {
+    const f = new File([b], plik, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    if (udostepnij && navigator.canShare && navigator.canShare({ files: [f] })) {
+      try { return await navigator.share({ files: [f], title: plik }); } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    if (udostepnij) powiedz('Plik Excel pobrano. Wyślij go z folderu „Pobrane”.');
+    const a = el('a', { href: URL.createObjectURL(new Blob([b], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })), download: plik });
+    document.body.append(a); a.click(); a.remove();
+  }
+}
+
+/* ---------- start ---------- */
+$('dl').oninput = $('sr').oninput = przelicz;
+$('numer').oninput = () => { const n = calk($('numer').value); if (!isNaN(n)) { L().nast = n; utrwal(); } };
+$('numer').onblur = () => { $('numer').value = L().nast; };
+for (const id of ['numer', 'dl', 'sr']) {
+  $(id).onclick = () => { if ($(id).selectionStart === $(id).selectionEnd) $(id).select(); };
+  $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); id === 'numer' ? zaznacz('dl') : id === 'dl' ? zaznacz('sr') : dodaj(); } };
+}
+$('plus').onpointerdown = $('plus').onmousedown = e => e.preventDefault();   // klawiatura zostaje otwarta
+$('plus').onclick = dodaj;
+$('minus').onclick = () => usun(L().poz[L().poz.length - 1]);
+$('btnListy').onclick = oknoList;
+$('btnZapisz').onclick = oknoNazwy;
+$('btnExcel').onclick = () => eksport(false);
+$('btnUdostepnij').onclick = () => eksport(true);
+wczytaj(); rysuj();
+if (location.protocol.startsWith('http')) {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+}
+</script>
+</body>
+</html>
