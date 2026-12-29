@@ -33,7 +33,7 @@ svg{width:25px;height:25px;fill:currentColor;display:block}
 .pasek{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px 0;flex:none}
 #btnListy{color:var(--mieta);font-weight:600;min-height:44px;display:flex;align-items:center;gap:6px;min-width:0;flex:1;text-align:left}
 #nazwa{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.numer{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--szary);flex:none}
+.numer{display:flex;flex-direction:column;align-items:flex-end;font-size:15px;color:var(--szary);flex:none}
 input{border:0;border-bottom:2px solid #5d7365;border-radius:0;background:none;outline:0;user-select:text;-webkit-user-select:text}
 input:focus{border-color:var(--pomar)}
 input::selection{background:var(--pomar);color:var(--ciemny)}
@@ -88,25 +88,117 @@ tbody tr:active{background:var(--wiersz)}
 .blad{color:var(--czerw);min-height:22px;font-size:15px}
 #komunikat{position:fixed;left:12px;right:12px;bottom:14px;background:var(--wiersz);border:1px solid #3c5c47;color:var(--tekst);border-radius:8px;padding:0 16px;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9;font-size:16px}
 #komunikat button{color:var(--pomar);font-weight:600;min-height:48px;padding:0 4px}
+.lewo{display:flex;flex-flow:row wrap;align-items:center;gap:0 9px;min-width:0;flex:1}
+#btnModul,#btnGat{font:700 21px/1 var(--waski);letter-spacing:.6px;text-transform:uppercase;color:var(--pomar);background:var(--karta);border:1px solid var(--pomar);border-radius:10px;height:42px;padding:0 13px;display:flex;align-items:center;gap:7px;flex:none}
+#btnModul:active,#btnGat:active{background:var(--wiersz)}
+#btnGat{color:var(--mieta);border-color:var(--mieta);text-transform:none}
+.lewo #btnListy{flex:0 0 100%}
+[data-modul=dl] .m-kl,[data-modul=dl] .m-st,[data-modul=kl] .m-dl,[data-modul=kl] .m-st:not(.m-kl),[data-modul=st] .m-dl,[data-modul=st] .m-kl:not(.m-st){display:none!important}
+.modul{display:block;width:100%;text-align:left;background:var(--pole);border:1px solid var(--linia);border-radius:11px;padding:11px 14px;margin-bottom:9px;color:var(--szary);font-size:15px}
+.modul b{display:block;font:700 24px/1.15 var(--waski);letter-spacing:.5px;color:var(--tekst)}
+.modul.akt{border-color:var(--pomar)}.modul.akt b{color:var(--pomar)}
+.modul:disabled{opacity:.55}
+.gatunki{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gatunki .modul{margin:0;padding:8px 12px;font-size:14px}.gatunki .modul b{font-size:21px}.gatunki .modul:first-child{grid-column:1/-1}
+.kgora{display:grid;grid-template-columns:84px 1fr 108px;gap:12px;padding:8px 16px 10px;flex:none}
+.kgora small{display:block;font-size:14px;line-height:1.2;color:var(--szary)}
+.kgora .wal{display:flex;align-items:baseline;gap:5px}
+#dlW{width:100%;min-width:0;height:48px;font:700 36px var(--waski);text-align:right}
+#btnKlasy{align-self:start;border-radius:10px}#btnKlasy:active{background:var(--wiersz)}
+#opisKlas{text-align:center;white-space:nowrap}.dziub{color:var(--pomar);font-size:17px;line-height:1}
+.tkl{margin:0}.tkl th{font:700 19px/1 var(--waski);color:var(--tekst);padding:0 0 9px 6px}.tkl th:last-child,.tkl .suma2 td{color:var(--pomar)}
+.tkl td,.tkl .suma2 td:first-child{height:58px;font:700 21px/1.1 var(--waski);color:var(--tekst);padding-left:6px}
+.tkl td:first-child{font-size:20px;white-space:nowrap}.tkl td small{display:block;font:500 13px/1.3 Barlow,sans-serif;color:var(--szary)}
+#klasy{width:max-content;margin:3px auto 0;min-height:100px}
+#klasy div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font:700 20px/1.25 var(--waski)}
+#klasy span{font:500 14px Barlow,sans-serif;color:var(--szary)}
+.calosc{background:var(--pomar);color:var(--ciemny);border-radius:10px;padding:7px 10px;align-self:start}
+.kgora .calosc small{color:var(--ciemny)}
+.calosc b{display:block;font:700 26px/1.1 var(--waski);white-space:nowrap}
+.calosc b+small{margin-top:4px}
+.jakosc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 10px;flex:none}
+.jakosc button{background:var(--karta);border:1px solid var(--linia);border-radius:11px;height:52px;font-size:13.5px;line-height:1.2;color:var(--szary);white-space:nowrap}
+.jakosc b{display:block;font:700 24px/1 var(--waski);color:var(--tekst)}
+.jakosc .akt{background:var(--mieta);border-color:var(--mieta);color:var(--ciemny)}.jakosc .akt b{color:var(--ciemny)}
+footer{flex:none;display:flex;justify-content:center;align-items:center;gap:14px;padding:6px 16px 8px;font-size:14px;line-height:1.25;color:var(--szary)}
+.autor{white-space:nowrap}
+[data-modul=kl] footer{justify-content:space-between;border-top:1px solid var(--linia);background:var(--tlo)}
+@media (max-height:480px){footer{display:none!important}}
+.ktab{flex:1;min-height:0;overflow-y:auto;border-top:1px solid var(--linia);padding-bottom:20px;overscroll-behavior:contain}
+.kr,.kn{display:grid;grid-template-columns:58px 1fr 54px 1fr;gap:8px;align-items:center;padding:0 16px}
+.kn{position:sticky;top:0;z-index:1;background:var(--tlo);font-size:13px;color:var(--szary);height:30px;border-bottom:1px solid var(--linia);text-align:center}
+.kn span:first-child{text-align:left;white-space:nowrap}
+.ks{padding:9px 16px 5px;font-size:14px;color:var(--mieta);font-weight:600}
+.kr{height:58px;border-bottom:1px solid var(--linia)}
+.kr.ma{background:var(--wiersz)}
+.kr>b{font:700 28px var(--waski)}
+.kr>output{font:700 29px var(--waski);text-align:center;color:#6f8175}
+.kr.ma>output{color:var(--tekst)}
+.kr button{height:46px;border-radius:10px;color:var(--ciemny);display:grid;place-items:center;touch-action:manipulation}
+.kr button svg{width:27px;height:27px}
+.kr .od{background:var(--czerw)}.kr .do{background:var(--zielen)}
+.kr .od:disabled{background:var(--karta);color:#5d7365}
+.kr button:not(:disabled):active{filter:brightness(.78)}
+.kr input{width:58px;height:44px;font:700 26px var(--waski);text-align:center;background:var(--pole);border:1px solid var(--mieta);border-radius:9px}
+.lewo #sort{display:flex}
+#sort button{height:42px;padding:0 11px;font:700 20px/1 var(--waski);color:var(--szary);background:var(--karta);border:1px solid var(--linia);border-right-width:0}
+#sort button:first-child{border-radius:10px 0 0 10px}#sort button:last-child{border-radius:0 10px 10px 0;border-right-width:1px}
+#sort .akt{background:var(--mieta);border-color:var(--mieta);color:var(--ciemny)}
+.spola{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:8px 16px 0;flex:none}
+.spola label{display:block;font-size:14px;color:var(--szary)}
+.spola div div{display:flex;align-items:baseline;gap:5px}
+.spola input{width:100%;min-width:0;height:54px;font:700 38px var(--waski);text-align:right}
+.spola .jedn{font-size:20px}
+.swynik{padding:22px 16px 16px;flex:1;min-height:0;overflow-y:auto}
+.masy{display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px}
+.swynik .w{min-width:104px;border-radius:11px;padding:8px 13px 9px;background:var(--karta);border:1px solid var(--linia)}
+.swynik .w small{display:block;font-size:14px;color:var(--szary)}.swynik .m3 small{color:var(--ciemny)}
+.swynik .w output{display:block;font:700 36px/1.1 var(--waski)}
+.swynik .m3{background:var(--pomar);border-color:var(--pomar);color:var(--ciemny)}
+.swynik p{margin:4px 0 0;font-size:15px;color:var(--szary)}
+#sUwaga{color:var(--pomar);font-weight:600;margin-top:8px}
 </style>
 </head>
-<body>
+<body data-modul="dl">
 <header>
   <h1>Drewno<span>Metr</span></h1>
   <button id="btnUdostepnij" aria-label="Udostępnij plik Excel"><svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.4.3-2 .8l-7.100-4.200a3 3 0 0 0 0-1.400L16 7.200A3 3 0 1 0 15 5c0 .2 0 .5.1.7L8 9.800a3 3 0 1 0 0 4.400l7.100 4.200A2.900 2.900 0 1 0 18 16.100z"/></svg></button>
-  <button id="btnZapisz" aria-label="Zapisz listę"><svg viewBox="0 0 24 24"><path d="M17 3H5a2 2 0 0 0-2 2v14c0 1.100.9 2 2 2h14a2 2 0 0 0 2-2V7zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10z"/></svg></button>
+  <button id="btnZapisz" aria-label="Zapisz pomiar"><svg viewBox="0 0 24 24"><path d="M17 3H5a2 2 0 0 0-2 2v14c0 1.100.9 2 2 2h14a2 2 0 0 0 2-2V7zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10z"/></svg></button>
 </header>
 <div class="pasek">
-  <button id="btnListy" aria-label="Wybierz listę"><span id="nazwa"></span><span aria-hidden="true">▾</span></button>
-  <div class="numer"><label for="numer" id="opisNumeru">Numer startowy</label><input id="numer" inputmode="numeric" maxlength="7" autocomplete="off" enterkeyhint="next"></div>
+  <div class="lewo">
+    <button id="btnModul" aria-label="Zmień moduł"><span id="modul">Dłużyca</span><span aria-hidden="true">▾</span></button>
+    <button id="btnGat" aria-label="Wybierz gatunek"><span id="gat"></span><span aria-hidden="true">▾</span></button>
+    <div id="sort" class="m-st" role="group" aria-label="Sortyment"></div>
+    <button id="btnListy" aria-label="Wybierz pomiar"><span id="nazwa"></span><span aria-hidden="true">▾</span></button>
+  </div>
+  <div class="numer m-dl"><label for="numer" id="opisNumeru">Numer startowy</label><input id="numer" inputmode="numeric" maxlength="7" autocomplete="off" enterkeyhint="next"></div>
 </div>
-<div class="wymiary">
+<div class="spola m-st">
+  <div><label for="sDl">Długość</label><div><input id="sDl" inputmode="decimal" maxlength="5" autocomplete="off" enterkeyhint="next"><span class="jedn">m</span></div></div>
+  <div><label for="sSzer">Szerokość</label><div><input id="sSzer" inputmode="decimal" maxlength="6" autocomplete="off" enterkeyhint="next"><span class="jedn">m</span></div></div>
+  <div><label for="sWys">Wysokość</label><div><input id="sWys" inputmode="decimal" maxlength="5" autocomplete="off" enterkeyhint="done"><span class="jedn">cm</span></div></div>
+</div>
+<div class="swynik m-st">
+  <div class="masy">
+    <div class="w m3"><small>Masa m³</small><output id="sM3">–</output></div>
+    <div class="w"><small>Masa mp</small><output id="sMp">–</output></div>
+  </div>
+  <p id="sOpis"></p><p id="sUwaga" role="status"></p>
+</div>
+<div class="kgora m-kl">
+  <div><small><label for="dlW">Dł. wałka</label></small><div class="wal"><input id="dlW" inputmode="decimal" maxlength="5" autocomplete="off" enterkeyhint="done"><span class="jedn">m</span></div></div>
+  <button id="btnKlasy" aria-label="Pokaż masę w klasach grubości osobno dla WB, WC i WD"><small id="opisKlas">Masa w kl., m³ <span class="dziub" aria-hidden="true">▾</span></small><div id="klasy"></div></button>
+  <div class="calosc"><small>Masa całości</small><b id="kMasa"></b><small>Ilość sztuk</small><b id="kSzt"></b></div>
+</div>
+<div class="jakosc m-kl" id="jakosc" role="group" aria-label="Klasa jakości"></div>
+<div class="ktab m-kl" id="ktab"></div>
+<div class="wymiary m-dl">
   <div class="pole"><label for="dl">Długość</label><div><input id="dl" inputmode="decimal" maxlength="6" autocomplete="off" enterkeyhint="next"><span class="jedn">m</span></div></div>
   <span class="razy">×</span>
   <div class="pole"><label for="sr">Średnica bez kory</label><div><input id="sr" inputmode="decimal" maxlength="5" autocomplete="off" enterkeyhint="done"><span class="jedn">cm</span></div></div>
 </div>
-<div class="wynik"><span>Miąższość</span><output id="wynik">–</output><span class="jedn">m³</span></div>
-<div class="dol">
+<div class="wynik m-dl"><span>Miąższość</span><output id="wynik">–</output><span class="jedn">m³</span></div>
+<div class="dol m-dl">
   <div class="lista">
     <div class="suma">Razem: <span id="suma"></span> m³</div>
     <div class="sztuk" id="sztuk"></div>
@@ -118,6 +210,7 @@ tbody tr:active{background:var(--wiersz)}
     <button id="minus" aria-label="Usuń ostatni pomiar"><svg viewBox="0 0 24 24"><path d="M4 10.700h16v2.600H4z"/></svg></button>
   </div>
 </div>
+<footer><span class="m-kl" id="kZb"></span><span class="autor">Autor: Radosław Tkaczyk</span></footer>
 <div id="zaslona" hidden></div>
 <div id="komunikat" role="status" hidden><span></span><button hidden>Cofnij</button></div>
 
@@ -125,12 +218,13 @@ tbody tr:active{background:var(--wiersz)}
 'use strict';
 const $ = id => document.getElementById(id);
 const most = window.Android || null;           // połączenie z częścią androidową
-const BEZ_NAZWY = 'Lista bez nazwy';
+const nazwaL = l => l.nazwa || 'Pomiar bez nazwy';
 
 /* ---------- obliczenia ---------- */
 // Wzór środkowego przekroju (Hubera): V = π/4 · d² · L, średnica bez kory
 const miazszosc = (dl, sr) => Math.round(Math.PI / 4 * (sr / 100) ** 2 * dl * 1000) / 1000;
-const suma = l => l.poz.reduce((s, p) => s + Math.round(miazszosc(p.dl, p.sr) * 1000), 0) / 1000;
+const sztuk = l => l.modul === 'st' ? +(stos(l).mp !== null) : l.modul === 'kl' ? podlicz(l).szt : l.poz.length;
+const suma = l => l.modul === 'kl' ? podlicz(l).m / 100 : l.poz.reduce((s, p) => s + Math.round(miazszosc(p.dl, p.sr) * 1000), 0) / 1000;
 const liczba = t => { t = String(t).trim().replace(',', '.'); return /^(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : NaN; };
 const calk = t => /^\d+$/.test(String(t).trim()) ? parseInt(t, 10) : NaN;
 const f3 = x => x.toFixed(3).replace('.', ',');
@@ -144,25 +238,37 @@ function sprawdz(dl, sr) {
 }
 
 /* ---------- dane ---------- */
-const nowa = () => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nazwa: '', data: new Date().toISOString(), nast: 1, poz: [] });
+const nowa = m => Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), modul: m, nazwa: '', data: new Date().toISOString() },
+  m === 'kl' ? { dlW: null, gat: '', jak: 'B', szt: { B: {}, C: {}, D: {} }, wlasne: [] } : m === 'st' ? { gat: '', sort: 'S2', dl: 2.5, szer: null, wys: null } : { gat: '', nast: 1, poz: [] });
 let stan;
 function wczytaj() {
   let t = null;
   try { t = most ? most.wczytaj() : localStorage.getItem('drewnometr'); } catch (e) {}
   try { stan = JSON.parse(t); } catch (e) {}
-  if (!stan || !Array.isArray(stan.listy) || !stan.listy.length) { const l = nowa(); stan = { listy: [l], akt: l.id }; }
+  if (!stan || !Array.isArray(stan.listy)) stan = { listy: [] };
+  for (const l of stan.listy) if (!l.modul) l.modul = 'dl';            // listy sprzed wprowadzenia modułów
+  if (typeof stan.akt !== 'object' || !stan.akt) stan.akt = { dl: stan.akt };
+  if (!['kl', 'st'].includes(stan.modul)) stan.modul = 'dl';
 }
 function utrwal() {
   const t = JSON.stringify(stan);
   try { most ? most.zapisz(t) : localStorage.setItem('drewnometr', t); } catch (e) {}
 }
-const L = () => stan.listy.find(l => l.id === stan.akt) || stan.listy[0];
+const listy = () => stan.listy.filter(l => l.modul === stan.modul);
+function dolacz() { const l = nowa(stan.modul); stan.listy.push(l); stan.akt[stan.modul] = l.id; return l; }
+const L = () => { const w = listy(); return w.find(l => l.id === stan.akt[stan.modul]) || w[w.length - 1] || dolacz(); };
 
 /* ---------- widok ---------- */
 const odmiana = n => n + (n === 1 ? ' sztuka' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? ' sztuki' : ' sztuk');
 function rysuj() {
-  const l = L(), n = l.poz.length;
-  $('nazwa').textContent = l.nazwa || BEZ_NAZWY;
+  const l = L();
+  document.body.dataset.modul = stan.modul;
+  $('modul').textContent = MODULY.find(m => m[0] === stan.modul)[1];
+  $('nazwa').textContent = nazwaL(l);
+  $('gat').textContent = l.gat || 'Gat.';
+  if (stan.modul === 'kl') return rysujKlode();
+  if (stan.modul === 'st') return rysujStos();
+  const n = l.poz.length;
   $('opisNumeru').textContent = n ? 'Następny numer' : 'Numer startowy';
   $('numer').value = l.nast;
   $('suma').textContent = f3(suma(l));
@@ -189,8 +295,8 @@ function powiedz(t, cofnij) {
 }
 
 // krótkie pyknięcie przy każdym przycisku
-function pyk() { try { most ? most.pyk() : navigator.vibrate && navigator.vibrate(18); } catch (e) {} }
-document.addEventListener('click', e => { if (e.target.closest('button:not(:disabled), tbody tr')) pyk(); }, true);
+function pyk(mocno) { try { most ? most.pyk(!!mocno) : navigator.vibrate && navigator.vibrate(mocno ? 45 : 25); } catch (e) {} }
+document.addEventListener('click', e => { const b = e.target.closest('button:not(:disabled), #wiersze tr'); if (b) pyk(b.matches('#plus, #minus, .od, .do')); }, true);
 
 /* ---------- pomiary ---------- */
 function dodaj() {
@@ -244,35 +350,232 @@ function oknoPomiaru(p) {
       Object.assign(p, { nr: n, dl: d, sr: s }); utrwal(); rysuj(); zamknij();
     }, 'gl']]);
 }
-function oknoNazwy() {
-  const l = L(), i = el('input', { className: 'szer', value: l.nazwa, maxLength: 60, placeholder: 'np. Oddział 124, sosna', ariaLabel: 'Nazwa listy' });
-  const ok = () => { const n = i.value.trim(); if (!n) return i.focus(); l.nazwa = n; utrwal(); rysuj(); zamknij(); powiedz('Zapisano listę „' + n + '”.'); };
+function oknoNazwy(nowa) {                   // nowa = świeżo założony pomiar: najpierw nazwa (można pominąć), potem pierwsze pole
+  const l = L(), i = el('input', { className: 'szer', value: l.nazwa, maxLength: 60, placeholder: 'np. Oddział 124, sosna', ariaLabel: 'Nazwa pomiaru' });
+  const dalej = () => { zamknij(); if (!nowa) return; const n = L(); if (n.modul === 'dl') zaznacz('numer'); else if (n.modul === 'kl' ? !n.dlW : !n.szer) zaznacz(n.modul === 'kl' ? 'dlW' : 'sSzer'); };
+  const ok = () => { const n = i.value.trim(); if (!n) return nowa ? dalej() : i.focus(); l.nazwa = n; utrwal(); rysuj(); dalej(); if (!nowa) powiedz('Zapisano pomiar „' + n + '”.'); };
   i.onkeydown = e => { if (e.key === 'Enter') ok(); };
-  okno('Zapisz listę', [i], [['Anuluj', zamknij], ['Zapisz', ok, 'gl']]);
+  okno(nowa ? 'Nazwij nowy pomiar' : 'Zapisz pomiar', [i], nowa ? [['Pomiń', dalej], ['Dalej', ok, 'gl']] : [['Anuluj', zamknij], ['Zapisz', ok, 'gl']]);
   i.focus();
 }
-function oknoList() {
-  const poz = [...stan.listy].reverse().map(l => el('div', { className: 'poz' + (l === L() ? ' akt' : '') },
-    el('button', { className: 'wyb', onclick: () => { stan.akt = l.id; utrwal(); rysuj(); zamknij(); } },
-      el('b', { textContent: l.nazwa || BEZ_NAZWY }),
-      el('small', { textContent: new Date(l.data).toLocaleDateString('pl-PL') + ' · ' + odmiana(l.poz.length) + ' · ' + f3(suma(l)) + ' m³' })),
-    (() => { const b = el('button', { className: 'kosz', ariaLabel: 'Usuń listę', onclick: () => oknoUsunListe(l) }); b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 19c0 1.100.9 2 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.500l-1-1h-5l-1 1H5v2h14z"/></svg>'; return b; })()));
-  okno('Twoje listy', poz, [['Zamknij', zamknij], ['Nowa lista', nowaLista, 'gl']]);
+function opisStosu(l) {
+  const s = stos(l), w = [new Date(l.data).toLocaleDateString('pl-PL'), l.gat, l.sort];
+  w.push(s.mp === null ? 'niepełny' : f2(s.mp) + ' mp'); if (s.m3 !== null) w.push(f2(s.m3) + ' m³');
+  return w.filter(Boolean).join(' · ');
 }
-function nowaLista() {
-  if (L().poz.length) { const l = nowa(); stan.listy.push(l); stan.akt = l.id; utrwal(); }
-  rysuj(); zamknij(); zaznacz('numer');
+function oknoList() {
+  const poz = listy().reverse().map(l => el('div', { className: 'poz' + (l === L() ? ' akt' : '') },
+    el('button', { className: 'wyb', onclick: () => { stan.akt[stan.modul] = l.id; utrwal(); rysuj(); zamknij(); } },
+      el('b', { textContent: nazwaL(l) }),
+      el('small', { textContent: l.modul === 'st' ? opisStosu(l) : new Date(l.data).toLocaleDateString('pl-PL') + ' · ' + (l.gat ? l.gat + ' · ' : '') + (l.dlW ? pl(l.dlW) + ' m · ' : '') + odmiana(sztuk(l)) + ' · ' + (l.modul === 'kl' ? f2 : f3)(suma(l)) + ' m³' })),
+    (() => { const b = el('button', { className: 'kosz', ariaLabel: 'Usuń pomiar', onclick: () => oknoUsunListe(l) }); b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 19c0 1.100.9 2 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.500l-1-1h-5l-1 1H5v2h14z"/></svg>'; return b; })()));
+  okno('Twoje pomiary', poz, [['Zamknij', zamknij], ['Nowy pomiar', () => nowaLista(), 'gl']]);
+}
+function nowaLista(dane) {
+  const s = L();
+  if (sztuk(s)) { const l = dolacz(); if (l.modul === 'st') Object.assign(l, { gat: s.gat, sort: s.sort, dl: s.dl }); utrwal(); }   // kolejny stos: ten sam gatunek, sortyment i długość
+  if (dane) { Object.assign(L(), dane); utrwal(); }
+  rysuj(); zamknij();
+  oknoNazwy(true);
 }
 function oknoUsunListe(l) {
-  okno('Usunąć listę?', [el('p', { textContent: '„' + (l.nazwa || BEZ_NAZWY) + '”, ' + odmiana(l.poz.length) + '. Tego nie da się cofnąć.' })], [
+  okno('Usunąć cały pomiar?', [el('p', { textContent: '„' + (nazwaL(l)) + '”' + (l.modul === 'st' ? '' : ', ' + odmiana(sztuk(l))) + '. Tego nie da się cofnąć.' })], [
     ['Anuluj', oknoList],
-    ['Usuń listę', () => {
+    ['Usuń pomiar', () => {
       stan.listy = stan.listy.filter(x => x !== l);
-      if (!stan.listy.length) stan.listy.push(nowa());
-      if (!stan.listy.some(x => x.id === stan.akt)) stan.akt = stan.listy[stan.listy.length - 1].id;
+      stan.akt[stan.modul] = L().id;
       utrwal(); rysuj(); oknoList();
     }, 'zle']]);
 }
+
+/* ---------- moduł KŁODA ---------- */
+// Warunki techniczne LP: V = π/40000 · (dg + z·l/2)² · l, π = 3,14, dg – średnica górna bez kory [cm],
+// z – zbieżystość zależna od gatunku [cm/m]. Miąższość sztuki zaokrąglona do 0,01 m³, jak w tablicy LP.
+// Wartości z LP: iglaste 0,75 (kłody iglaste); Bk 1,20, Brz 1,00, Ol 1,10 (drewno sklejkowe).
+// Db, Gb, Os: LP nie podają, przyjęto 1,00 (czwarta pozycja = true).
+const GATUNKI = [['', 'Brak', 0.75], ['So', 'sosna', 0.75], ['Św', 'świerk', 0.75], ['Md', 'modrzew', 0.75], ['Db', 'dąb', 1, true], ['Bk', 'buk', 1.2], ['Brz', 'brzoza', 1], ['Ol', 'olsza', 1.1], ['Gb', 'grab', 1, true], ['Os', 'osika', 1, true]];
+const gatunek = l => GATUNKI.find(g => g[0] === (l.gat || '')) || GATUNKI[0];
+const OD = 14, DO = 50, JAKOSCI = ['B', 'C', 'D'];
+const GRUBOSCI = [[1, 14, 22], [2, 23, 32], [3, 33, 50]];
+const klodaSetne = (dl, dg, z = 0.75) => Math.round(3.14 / 40000 * (dg + z * dl / 2) ** 2 * dl * 100 + 1e-7);
+const klGrub = d => (GRUBOSCI.find(g => d >= g[1] && d <= g[2]) || [0])[0];
+const f2 = x => x.toFixed(2).replace('.', ',');
+function podlicz(l, jak) {               // sztuki i setne m³, razem i w klasach grubości
+  const w = { szt: 0, m: 0, kl: [0, 0, 0, 0], ks: [0, 0, 0, 0] };
+  for (const j of jak ? [jak] : JAKOSCI) for (const [d, n] of Object.entries(l.szt[j])) {
+    const v = l.dlW ? n * klodaSetne(l.dlW, +d, gatunek(l)[2]) : 0, k = klGrub(+d);
+    w.szt += n; w.m += v; w.kl[k] += v; w.ks[k] += n;
+  }
+  return w;
+}
+const naWlasnej = (l, d) => JAKOSCI.some(j => l.szt[j][d]);
+function pilnujWlasnej(l) {              // na dole zawsze czeka wolny, edytowalny wymiar
+  if (!l.wlasne.length || naWlasnej(l, l.wlasne[l.wlasne.length - 1])) l.wlasne.push(Math.max(DO, ...l.wlasne) + 1);
+}
+const IKO = { od: 'M4 10.7h16v2.6H4z', do: 'M10.7 4h2.600v6.700H20v2.600h-6.700V20h-2.600v-6.700H4v-2.600h6.700z' };
+function wierszKlody(d, wlasny) {
+  const r = el('div', { className: 'kr' }), g = (k, opis, f) => {
+    const b = el('button', { className: k, ariaLabel: opis + ' ' + d + ' cm', onclick: f });
+    b.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + IKO[k] + '"/></svg>';
+    b.onpointerdown = b.onmousedown = e => e.preventDefault(); return b;
+  };
+  let nag;
+  if (wlasny) {
+    nag = el('input', { value: d, inputMode: 'numeric', maxLength: 3, autocomplete: 'off', enterKeyHint: 'done', ariaLabel: 'Własna średnica, cm' });
+    nag.onclick = () => nag.select();
+    nag.onkeydown = e => { if (e.key === 'Enter') nag.blur(); };
+    nag.onchange = () => zmienWlasna(d, nag);
+  } else nag = el('b', { textContent: d });
+  const ile = z => () => { if (wlasny && nag.value !== String(d)) { nag.blur(); return; } licz(d, z); };
+  r.append(nag, g('od', 'Odejmij', ile(-1)), el('output', {}), g('do', 'Dodaj', ile(1)));
+  r.dataset.d = d; return r;
+}
+function rysujKlode() {
+  const l = L(), t = $('ktab'), s = t.scrollTop;
+  pilnujWlasnej(l);
+  $('dlW').value = l.dlW ? pl(l.dlW) : '';
+  const n = el('div', { className: 'kn' }); n.innerHTML = '<span>Śr. górna b.k., cm</span><span></span><span>szt.</span><span></span>';
+  t.replaceChildren(n);
+  for (let d = OD; d <= DO; d++) t.append(wierszKlody(d));
+  t.append(el('div', { className: 'ks', textContent: 'Inna średnica (dotknij liczby, żeby ją zmienić)' }));
+  for (const d of l.wlasne) t.append(wierszKlody(d, true));
+  $('jakosc').replaceChildren(...JAKOSCI.map(j => { const b = el('button', { onclick: () => { l.jak = j; utrwal(); odswiezKlode(); } }, el('b', { textContent: 'W' + j }), el('span', {})); b.dataset.j = j; return b; }));
+  t.scrollTop = s; odswiezKlode();
+}
+function odswiezKlode() {
+  const l = L(), c = podlicz(l);
+  const g = gatunek(l);
+  $('kZb').textContent = 'Zbieżystość ' + f2(g[2]) + ' cm/m · ' + (l.gat ? g[1] : 'bez gatunku, jak dla iglastych') + (g[3] ? ' (przyjęta, LP jej nie podają)' : '');
+  $('kMasa').textContent = l.dlW ? f2(c.m / 100) + ' m³' : '–';
+  $('kSzt').textContent = c.szt;
+  const wiersz = (o, v) => el('div', {}, el('span', { textContent: o }), l.dlW ? f2(v / 100) : '–');
+  $('klasy').replaceChildren(...GRUBOSCI.map(g => wiersz(g[0] + ' (' + g[1] + '–' + g[2] + ')', c.kl[g[0]])), ...(c.ks[0] ? [wiersz('inne', c.kl[0])] : []));
+  for (const b of $('jakosc').children) {
+    const p = podlicz(l, b.dataset.j), a = b.dataset.j === l.jak;
+    b.className = a ? 'akt' : ''; b.setAttribute('aria-pressed', a);
+    b.lastChild.textContent = p.szt + ' szt. · ' + f2(p.m / 100) + ' m³';
+  }
+  for (const r of $('ktab').querySelectorAll('.kr')) {
+    const n = l.szt[l.jak][r.dataset.d] || 0;
+    r.classList.toggle('ma', n > 0); r.querySelector('output').textContent = n; r.querySelector('.od').disabled = !n;
+  }
+}
+// klasy grubości osobno dla każdej klasy jakości
+function oknoKlas() {
+  const l = L(), kol = [...JAKOSCI.map(j => podlicz(l, j)), podlicz(l)], m = v => l.dlW ? f2(v / 100) : '–';
+  const kom = (v, n) => el('td', {}, m(v), el('small', { textContent: n + ' szt.' }));
+  const wiersz = (o, zakres, f, k) => el('tr', { className: k || '' }, el('td', {}, o, el('small', { textContent: zakres })), ...kol.map(f));
+  const t = el('table', { className: 'tkl' }, el('tr', {}, ...['Klasa', ...JAKOSCI.map(j => 'W' + j), 'Razem'].map(x => el('th', { textContent: x }))),
+    ...GRUBOSCI.map(g => wiersz(g[0], g[1] + '–' + g[2] + ' cm', p => kom(p.kl[g[0]], p.ks[g[0]]))),
+    ...(kol[3].ks[0] ? [wiersz('inne', 'poza kl.', p => kom(p.kl[0], p.ks[0]))] : []),
+    wiersz('Razem', 'm³', p => kom(p.m, p.szt), 'suma2'));
+  okno('Masa w klasach, m³', [t], [['Zamknij', zamknij]]);
+}
+$('btnKlasy').onclick = oknoKlas;
+function licz(d, z) {
+  const l = L();
+  if (!zatwierdzDlugosc()) return;
+  if (document.activeElement) document.activeElement.blur();
+  if (!l.dlW) { powiedz('Podaj najpierw długość wałka.'); return zaznacz('dlW'); }
+  const s = l.szt[l.jak], n = (s[d] || 0) + z;
+  if (n < 0) return;
+  if (n) s[d] = n; else delete s[d];
+  const ile = l.wlasne.length; pilnujWlasnej(l); utrwal();
+  l.wlasne.length === ile ? odswiezKlode() : rysujKlode();
+}
+function zmienWlasna(stara, pole) {
+  const l = L(), n = calk(pole.value);
+  const b = !(n > 0 && n <= 200) ? 'Wpisz średnicę od 1 do 200 cm.' : n >= OD && n <= DO ? 'Średnica ' + n + ' cm jest wyżej w tabeli.' : n !== stara && l.wlasne.includes(n) ? 'Średnica ' + n + ' cm już jest na dole tabeli.' : '';
+  if (b) { powiedz(b); pole.value = stara; return; }
+  if (n === stara) { pole.value = n; return; }
+  l.wlasne[l.wlasne.indexOf(stara)] = n;
+  for (const j of JAKOSCI) if (l.szt[j][stara]) { l.szt[j][n] = l.szt[j][stara]; delete l.szt[j][stara]; }
+  utrwal(); rysujKlode();
+}
+// false = wpis błędny albo czeka na decyzję w oknie
+function zatwierdzDlugosc() {
+  const l = L(), p = $('dlW'), v = liczba(p.value);
+  if (v === l.dlW || (!p.value.trim() && !l.dlW)) return true;
+  if (!(v > 0 && v <= 20)) { powiedz('Podaj długość wałka w metrach, najwyżej 20 m.'); p.value = l.dlW ? pl(l.dlW) : ''; return false; }
+  if (!sztuk(l)) { l.dlW = v; utrwal(); odswiezKlode(); return true; }
+  p.value = pl(l.dlW);
+  okno('Zmienić długość na ' + pl(v) + ' m?', [el('p', { textContent: 'W tym pomiarze jest już ' + odmiana(sztuk(l)) + ' o długości ' + pl(l.dlW) + ' m. Jeśli to była pomyłka, popraw cały obecny pomiar. Jeśli mierzysz teraz inne wałki, zacznij nowy.' })], [
+    ['Popraw obecny', () => { l.dlW = v; utrwal(); rysuj(); zamknij(); }],
+    ['Nowy pomiar', () => nowaLista({ dlW: v, gat: l.gat }), 'gl']]);
+  return false;
+}
+$('dlW').onchange = zatwierdzDlugosc;
+$('dlW').onclick = () => $('dlW').select();
+$('dlW').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('dlW').blur(); } };
+
+/* ---------- gatunek ---------- */
+function oknoGatunku() {
+  const kafle = GATUNKI.map(([g, n]) => el('button', { className: 'modul' + (g === (L().gat || '') ? ' akt' : ''), onclick: () => zmienGatunek(g) }, el('b', { textContent: g ? g + ' · ' + n : n })));
+  okno('Wybierz gatunek', [el('div', { className: 'gatunki' }, ...kafle)], [['Zamknij', zamknij]]);
+}
+function zmienGatunek(g) {
+  const l = L(), ustaw = () => { L().gat = g; utrwal(); zamknij(); rysuj(); };
+  if (l.modul === 'st' || !sztuk(l) || !l.gat || l.gat === g) return ustaw();
+  const n = x => x ? x[1] : '';
+  okno('Zmienić gatunek?', [el('p', { textContent: 'W tym pomiarze jest już ' + odmiana(sztuk(l)) + ', gatunek: ' + n(gatunek(l)) + '. Możesz poprawić gatunek całego pomiaru (' + n(GATUNKI.find(x => x[0] === g)).toLowerCase() + ') albo zacząć nowy.' })], [
+    ['Popraw obecny', ustaw],
+    ['Nowy pomiar', () => nowaLista(l.modul === 'kl' ? { dlW: l.dlW, gat: g } : { gat: g }), 'gl']]);
+}
+$('btnGat').onclick = oknoGatunku;
+
+/* ---------- moduł STOS ---------- */
+// Tablica LP „Drewno średniowymiarowe. Współczynniki zamienne”: m³p w korze na m³ bez kory.
+// Kolumny: długość drewna 1–1,5 m | pow. 1,5–2,5 m | pow. 2,5 m. S2A należy do grupy S2.
+const SORTY = ['S2', 'S2A', 'S4'];
+const WSP = {
+  S2: { So: [.65, .62, .62], Md: [.65, .62, .62], 'Św': [.70, .67, .67], Bk: [.70, .63, .60], Gb: [.70, .63, .60], inne: [.65, .60, .57] },
+  S4: { 'Św': [.70, .67, .67], inne: [.65, .62, .62] }
+};
+function przelicznik(gat, sort, dl) {
+  if (!gat || !(dl >= 1)) return null;                       // tablica zaczyna się od 1 m
+  const t = WSP[sort === 'S4' ? 'S4' : 'S2'];
+  return (t[gat] || t.inne)[dl <= 1.5 ? 0 : dl <= 2.5 ? 1 : 2];
+}
+const do2 = x => Math.round(x * 100 + 1e-7) / 100;
+function stos(l) {                                           // wysokość w cm, reszta w m
+  const mp = l.dl > 0 && l.szer > 0 && l.wys > 0 ? do2(l.dl * l.szer * l.wys / 100) : null, w = przelicznik(l.gat, l.sort, l.dl);
+  return { mp, w, m3: mp !== null && w ? do2(mp * w) : null };
+}
+const POLA = [['sDl', 'dl'], ['sSzer', 'szer'], ['sWys', 'wys']];
+function rysujStos() {
+  const l = L();
+  for (const [id, k] of POLA) $(id).value = l[k] ? pl(l[k]) : '';
+  $('sort').replaceChildren(...SORTY.map(s => el('button', { textContent: s, onclick: () => { l.sort = s; utrwal(); rysujStos(); } })));
+  for (const b of $('sort').children) { const a = b.textContent === l.sort; b.className = a ? 'akt' : ''; b.setAttribute('aria-pressed', a); }
+  odswiezStos();
+}
+function odswiezStos() {
+  const l = L(), s = stos(l);
+  $('sM3').textContent = s.m3 === null ? '–' : f2(s.m3);
+  $('sMp').textContent = s.mp === null ? '–' : f2(s.mp);
+  $('sOpis').textContent = !l.gat ? 'Wybierz gatunek, żeby przeliczyć na m³.'
+    : l.dl > 0 && l.dl < 1 ? 'Tablica LP nie ma przelicznika dla drewna krótszego niż 1 m.'
+    : s.w ? 'Przelicznik ' + f2(s.w) + ' · ' + gatunek(l)[1] + ', ' + l.sort + ', ' + (l.dl <= 1.5 ? '1–1,5 m' : l.dl <= 2.5 ? 'pow. 1,5 do 2,5 m' : 'pow. 2,5 m') + ' · w korze na m³ bez kory' : '';
+  $('sUwaga').textContent = l.wys > 0 && l.wys < 10 ? 'Wysokość podaje się w centymetrach. ' + pl(l.wys) + ' m to ' + pl(do2(l.wys * 100)) + ' cm.'
+    : l.wys > 600 ? 'Wysokość ponad 6 m. Sprawdź, czy jest w centymetrach.' : l.dl > 10 ? 'Długość drewna ponad 10 m. Sprawdź, czy nie zamieniłeś jej z szerokością stosu.' : '';
+}
+POLA.forEach(([id, k], i) => {
+  const p = $(id);
+  p.oninput = () => { const v = liczba(p.value); L()[k] = v > 0 ? v : null; utrwal(); odswiezStos(); };
+  p.onclick = () => { if (p.selectionStart === p.selectionEnd) p.select(); };
+  p.onblur = () => { p.value = L()[k] ? pl(L()[k]) : ''; };
+  p.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); i < 2 ? zaznacz(POLA[i + 1][0]) : p.blur(); } };
+});
+
+/* ---------- wybór modułu ---------- */
+const MODULY = [['dl', 'Dłużyca', 'Każda sztuka osobno, z numerem'], ['kl', 'Kłoda', 'Wałki jednej długości, liczone w średnicach'], ['st', 'Stos', 'Metry przestrzenne i m³']];
+function oknoModulu() {
+  okno('Wybierz moduł', MODULY.map(([id, n, o]) => el('button', {
+    className: 'modul' + (id === stan.modul ? ' akt' : ''),
+    onclick: () => { stan.modul = id; utrwal(); zamknij(); rysuj(); }
+  }, el('b', { textContent: n.toUpperCase() }), o)), [['Zamknij', zamknij]]);
+}
+$('btnModul').onclick = oknoModulu;
 
 /* ---------- Excel (.xlsx) ---------- */
 const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
@@ -293,32 +596,66 @@ function zip(pliki) {
   return out;
 }
 const xml = t => String(t).replace(/[\u0000-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-function zbudujXlsx(l) {
-  const G = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', NS = 'http://schemas.openxmlformats.org/', M = NS + 'spreadsheetml/2006/main', R = NS + 'officeDocument/2006/relationships';
-  const t = (a, v, s) => `<c r="${a}" s="${s}" t="inlineStr"><is><t>${xml(v)}</t></is></c>`;
-  const n = (a, v, s, f) => `<c r="${a}" s="${s}">${f ? '<f>' + f + '</f>' : ''}<v>${v}</v></c>`;
-  const P = 5, K = P + l.poz.length - 1;
-  let w = `<row r="1">${t('A1', l.nazwa || BEZ_NAZWY, 1)}</row><row r="2">${t('A2', 'Data: ' + new Date(l.data).toLocaleDateString('pl-PL'), 0)}</row>`;
-  w += `<row r="4" ht="32" customHeight="1">${t('A4', 'Nr', 2)}${t('B4', 'Długość [m]', 2)}${t('C4', 'Średnica środkowa bez kory [cm]', 2)}${t('D4', 'Miąższość [m³]', 2)}</row>`;
-  l.poz.forEach((p, i) => { const r = P + i; w += `<row r="${r}">${n('A' + r, p.nr, 3)}${n('B' + r, p.dl, 4)}${n('C' + r, p.sr, 3)}${n('D' + r, miazszosc(p.dl, p.sr), 5, `ROUND(PI()/4*(C${r}/100)^2*B${r},3)`)}</row>`; });
+const X_NS = 'http://schemas.openxmlformats.org/', X_G = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+const xt = (a, v, s) => `<c r="${a}" s="${s}" t="inlineStr"><is><t>${xml(v)}</t></is></c>`;
+const xn = (a, v, s, f) => `<c r="${a}" s="${s}">${f ? '<f>' + xml(f) + '</f>' : ''}<v>${v}</v></c>`;
+const arkusz = (wiersze, szer, zamroz) => X_G + `<worksheet xmlns="${X_NS}spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0">${zamroz ? `<pane ySplit="${zamroz}" topLeftCell="A${zamroz + 1}" activePane="bottomLeft" state="frozen"/>` : ''}</sheetView></sheetViews><cols>${szer.map((s, i) => `<col min="${i + 1}" max="${i + 1}" width="${s}" customWidth="1"/>`).join('')}</cols><sheetData>${wiersze}</sheetData></worksheet>`;
+const xw = (r, k, h) => `<row r="${r}"${h ? ` ht="${h}" customHeight="1"` : ''}>${k.join('')}</row>`;
+const naglowek = l => xw(1, [xt('A1', nazwaL(l), 1)]) + xw(2, [xt('A2', 'Data: ' + new Date(l.data).toLocaleDateString('pl-PL'), 0)]);
+function arkuszeKlody(l) {
+  const poz = [], P = 8, z = gatunek(l)[2], KG = ['poza klasami', ...GRUBOSCI.map(g => `${g[0]} (${g[1]}–${g[2]} cm)`)];
+  for (const j of JAKOSCI) for (const d of Object.keys(l.szt[j]).map(Number).sort((a, b) => a - b)) poz.push([j, d, l.szt[j][d]]);
+  const K = P + poz.length - 1, c = podlicz(l);
+  let w = naglowek(l) + xw(3, [xt('A3', 'Długość wałka [m]', 0), xn('B3', l.dlW, 4)]) + xw(4, [xt('A4', 'Gatunek', 0), xt('B4', l.gat ? gatunek(l)[1] : 'nie podano', 3)]) + xw(5, [xt('A5', 'Zbieżystość [cm/m]', 0), xn('B5', z, 4)]);
+  w += xw(7, ['Klasa jakości', 'Średnica górna bez kory [cm]', 'Klasa grubości', 'Sztuk', 'Masa [m³]'].map((t, i) => xt('ABCDE'[i] + 7, t, 2)), 32);
+  poz.forEach(([j, d, n], i) => { const r = P + i; w += xw(r, [xt('A' + r, 'W' + j, 3), xn('B' + r, d, 3), xt('C' + r, KG[klGrub(d)], 3), xn('D' + r, n, 3), xn('E' + r, n * klodaSetne(l.dlW, d, z) / 100, 4, `D${r}*ROUND(3.14/40000*(B${r}+$B$5*$B$3/2)^2*$B$3,2)`)]); });
   const r = K + 1;
-  w += `<row r="${r}">${t('A' + r, 'Razem', 6)}<c r="B${r}" s="6"/><c r="C${r}" s="6"/>${n('D' + r, suma(l), 7, `SUM(D${P}:D${K})`)}</row>`;
+  w += xw(r, [xt('A' + r, 'Razem', 6), `<c r="B${r}" s="6"/><c r="C${r}" s="6"/>`, xn('D' + r, c.szt, 6, `SUM(D${P}:D${K})`), xn('E' + r, c.m / 100, 8, `SUM(E${P}:E${K})`)]);
+  let q = xw(1, [xt('A1', 'Podsumowanie: ' + (nazwaL(l)), 1)]) + xw(3, ['Klasa grubości', ...[...JAKOSCI.map(j => 'W' + j), 'Razem'].flatMap(j => [j + ' – szt.', j + ' – m³'])].map((t, i) => xt('ABCDEFGHI'[i] + 3, t, 2)), 20);
+  const kl = c.ks[0] ? [1, 2, 3, 0] : [1, 2, 3], zak = k => `Pomiary!$${k}$${P}:$${k}$${K}`;
+  kl.forEach((k, i) => {
+    const r = 4 + i, kom = [xt('A' + r, KG[k], 3)];
+    JAKOSCI.forEach((j, m) => { const p = podlicz(l, j), war = `${zak('A')},"W${j}",${zak('C')},$A${r}`, a = 'BDF'[m], b = 'CEG'[m];
+      kom.push(xn(a + r, p.ks[k], 3, `SUMIFS(${zak('D')},${war})`), xn(b + r, p.kl[k] / 100, 4, `SUMIFS(${zak('E')},${war})`)); });
+    kom.push(xn('H' + r, c.ks[k], 3, `B${r}+D${r}+F${r}`), xn('I' + r, c.kl[k] / 100, 4, `C${r}+E${r}+G${r}`)); q += xw(r, kom);
+  });
+  const s = 4 + kl.length, wart = [...JAKOSCI.map(j => podlicz(l, j)), c].flatMap(p => [p.szt, p.m / 100]);
+  q += xw(s, [xt('A' + s, 'Razem', 6), ...wart.map((v, i) => { const k = 'BCDEFGHI'[i]; return xn(k + s, v, i % 2 ? 8 : 6, `SUM(${k}4:${k}${s - 1})`); })]);
+  return [['Pomiary', arkusz(w, [20, 22, 18, 10, 13], 7)], ['Podsumowanie', arkusz(q, [18, 11, 11, 11, 11, 11, 11, 13, 13])]];
+}
+function arkuszStosu(l) {
+  const s = stos(l), w = [['Gatunek', gatunek(l)[1]], ['Sortyment', l.sort], ['Długość drewna [m]', l.dl, 4], ['Szerokość stosu [m]', l.szer, 4], ['Wysokość stosu [cm]', l.wys, 3],
+    ['Masa [mp]', s.mp, 4, 'ROUND(B6*B7*B8/100,2)'], ['Przelicznik (w korze na m³ bez kory)', s.w, 4], ['Masa [m³]', s.m3, 8, 'ROUND(B9*B10,2)']];
+  return [['Stos', arkusz(naglowek(l) + w.map(([o, v, st, f], i) => { const r = 4 + i; return xw(r, [xt('A' + r, o, i === 7 ? 6 : 3), typeof v === 'number' ? xn('B' + r, v, st, f) : xt('B' + r, v, 3)]); }).join(''), [38, 16])]];
+}
+function zbudujXlsx(l) {
+  if (l.modul === 'st') return pakuj(arkuszStosu(l));
+  if (l.modul === 'kl') return pakuj(arkuszeKlody(l));
+  const P = 5, K = P + l.poz.length - 1, r = K + 1;
+  let w = naglowek(l) + (l.gat ? xw(3, [xt('A3', 'Gatunek: ' + gatunek(l)[1], 0)]) : '') + xw(4, ['Nr', 'Długość [m]', 'Średnica środkowa bez kory [cm]', 'Miąższość [m³]'].map((t, i) => xt('ABCD'[i] + 4, t, 2)), 32);
+  l.poz.forEach((p, i) => { const r = P + i; w += xw(r, [xn('A' + r, p.nr, 3), xn('B' + r, p.dl, 4), xn('C' + r, p.sr, 3), xn('D' + r, miazszosc(p.dl, p.sr), 5, `ROUND(PI()/4*(C${r}/100)^2*B${r},3)`)]); });
+  w += xw(r, [xt('A' + r, 'Razem', 6), `<c r="B${r}" s="6"/><c r="C${r}" s="6"/>`, xn('D' + r, suma(l), 7, `SUM(D${P}:D${K})`)]);
+  return pakuj([['Pomiary', arkusz(w, [12, 14, 22, 17], 4)]]);
+}
+function pakuj(ark) {
+  const G = X_G, NS = X_NS, M = NS + 'spreadsheetml/2006/main', R = NS + 'officeDocument/2006/relationships';
   const br = '<border><left/><right/><top/><bottom/><diagonal/></border>', bk = '<border>' + ['left', 'right', 'top', 'bottom'].map(x => `<${x} style="thin"><color rgb="FFB5BDB7"/></${x}>`).join('') + '<diagonal/></border>';
   const xf = (nf, f, fi, b, al) => `<xf numFmtId="${nf}" fontId="${f}" fillId="${fi}" borderId="${b}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"${al ? ' applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' : '/>'}`;
   return zip([
-    ['[Content_Types].xml', G + `<Types xmlns="${NS}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+    ['[Content_Types].xml', G + `<Types xmlns="${NS}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${ark.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
     ['_rels/.rels', G + `<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
-    ['xl/workbook.xml', G + `<workbook xmlns="${M}" xmlns:r="${R}"><sheets><sheet name="Pomiary" sheetId="1" r:id="rId1"/></sheets></workbook>`],
-    ['xl/_rels/workbook.xml.rels', G + `<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
-    ['xl/styles.xml', G + `<styleSheet xmlns="${M}"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.000"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F4A1C"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3EEE4"/></patternFill></fill></fills><borders count="2">${br}${bk}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8">${xf(0, 0, 0, 0)}${xf(0, 1, 0, 0)}${xf(0, 2, 2, 1, 1)}${xf(0, 0, 0, 1)}${xf(2, 0, 0, 1)}${xf(164, 0, 0, 1)}${xf(0, 3, 3, 1)}${xf(164, 3, 3, 1)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
-    ['xl/worksheets/sheet1.xml', G + `<worksheet xmlns="${M}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="12" customWidth="1"/><col min="2" max="2" width="14" customWidth="1"/><col min="3" max="3" width="22" customWidth="1"/><col min="4" max="4" width="17" customWidth="1"/></cols><sheetData>${w}</sheetData></worksheet>`]
+    ['xl/workbook.xml', G + `<workbook xmlns="${M}" xmlns:r="${R}"><sheets>${ark.map((a, i) => `<sheet name="${a[0]}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', G + `<Relationships xmlns="${NS}package/2006/relationships">${ark.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${ark.length + 1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', G + `<styleSheet xmlns="${M}"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.000"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F4A1C"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3EEE4"/></patternFill></fill></fills><borders count="2">${br}${bk}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="9">${xf(0, 0, 0, 0)}${xf(0, 1, 0, 0)}${xf(0, 2, 2, 1, 1)}${xf(0, 0, 0, 1)}${xf(2, 0, 0, 1)}${xf(164, 0, 0, 1)}${xf(0, 3, 3, 1)}${xf(164, 3, 3, 1)}${xf(2, 3, 3, 1)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ...ark.map((a, i) => [`xl/worksheets/sheet${i + 1}.xml`, a[1]])
   ]);
 }
 async function eksport(udostepnij) {
   const l = L();
-  if (!l.poz.length) return powiedz('Lista jest pusta. Dodaj najpierw pomiar.');
+  if (l.modul === 'st' && stos(l).m3 === null) return powiedz('Uzupełnij gatunek i wymiary stosu.');
+  if (!sztuk(l)) return powiedz('Pomiar jest pusty. Dodaj najpierw sztuki.');
   const d = new Date(), z = x => String(x).padStart(2, '0');
-  const plik = ((l.nazwa || 'DrewnoMetr').replace(/[^\p{L}\p{N} ._-]+/gu, ' ').replace(/\s+/g, ' ').trim() || 'DrewnoMetr') + ` ${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.xlsx`;
+  const plik = ((l.nazwa || (l.modul === 'st' ? 'DrewnoMetr stos ' + l.gat + ' ' + l.sort : l.modul === 'kl' ? 'DrewnoMetr kłoda' + (l.gat ? ' ' + l.gat : '') : 'DrewnoMetr dłużyca' + (l.gat ? ' ' + l.gat : ''))).replace(/[^\p{L}\p{N} ._-]+/gu, ' ').replace(/\s+/g, ' ').trim() || 'DrewnoMetr') + ` ${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.xlsx`;
   const b = zbudujXlsx(l);
   if (most) {
     let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192));
@@ -340,13 +677,13 @@ $('numer').oninput = () => { const n = calk($('numer').value); if (!isNaN(n)) { 
 $('numer').onblur = () => { $('numer').value = L().nast; };
 for (const id of ['numer', 'dl', 'sr']) {
   $(id).onclick = () => { if ($(id).selectionStart === $(id).selectionEnd) $(id).select(); };
-  $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); id === 'numer' ? zaznacz('dl') : id === 'dl' ? zaznacz('sr') : (pyk(), dodaj()); } };
+  $(id).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); id === 'numer' ? zaznacz('dl') : id === 'dl' ? zaznacz('sr') : (pyk(true), dodaj()); } };
 }
 $('plus').onpointerdown = $('plus').onmousedown = e => e.preventDefault();   // przy błędzie klawiatura zostaje otwarta
 $('plus').onclick = dodaj;
 $('minus').onclick = () => usun(L().poz[L().poz.length - 1]);
 $('btnListy').onclick = oknoList;
-$('btnZapisz').onclick = oknoNazwy;
+$('btnZapisz').onclick = () => oknoNazwy();
 $('btnUdostepnij').onclick = () => eksport(true);
 wczytaj(); rysuj();
 if (location.protocol.startsWith('http')) {
